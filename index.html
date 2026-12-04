@@ -365,6 +365,11 @@ document.addEventListener("click", (e) => {
       closeMenu();
     }
   });
+  // Priorizar productos nuevos al comienzo de la galería
+  document.querySelectorAll(".gallery .item.new-product").forEach(item => {
+    item.parentElement.prepend(item);
+  });
+
   const items = document.querySelectorAll(".item");
   // === GENERAR INDICADORES SEGÚN CANTIDAD DE VARIANTES ===
 document.querySelectorAll(".item.has-variants").forEach(item => {
