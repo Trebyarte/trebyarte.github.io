@@ -866,9 +866,10 @@ body.faq-open .faq {
   top: 12px;
   left: 12px;
   z-index: 5;
-  padding: 7px 10px;
-  background: #111;
+  padding: 8px 12px;
+  background: #b32632;
   color: #fff;
+  border: 1px solid rgba(255,255,255,0.85);
   font-family: "Nova Square", sans-serif;
   font-size: 11px;
   line-height: 1;
