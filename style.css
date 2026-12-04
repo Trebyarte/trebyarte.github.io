@@ -857,3 +857,21 @@ body.faq-open .faq {
     transition: opacity 0.6s ease; /* más rápido para mobile */
   }
 }
+
+
+/* Distintivo NUEVO: solo para el producto marcado en la galería */
+.item.new-product::before {
+  content: "NUEVO";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  padding: 7px 10px;
+  background: #111;
+  color: #fff;
+  font-family: "Nova Square", sans-serif;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
