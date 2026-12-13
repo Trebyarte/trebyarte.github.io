@@ -273,6 +273,9 @@ En Trebyarte tenemos productos diseñados para acompañar distintas etapas del c
     </div>
   </div>
 </a>
+<a href="#mesita-infantil" class="item a-pedido-product" data-category="apedido" aria-label="Ver Mesita infantil">
+  <img src="imagenes/Mesa.png" alt="Mesita infantil de madera con dos sillas">
+</a>
 </main>
   
   <footer class="site-footer">
@@ -304,6 +307,38 @@ En Trebyarte tenemos productos diseñados para acompañar distintas etapas del c
 </script>
   </div> 
     
+<!-- Ficha de producto: Mesita infantil -->
+<div class="product-modal-overlay" id="mesitaModal" aria-hidden="true">
+  <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="mesitaTitle">
+    <button class="product-modal-close" type="button" aria-label="Cerrar">×</button>
+    <div class="product-modal-photos">
+      <img src="imagenes/Mesa.png" alt="Mesita infantil con dos sillas">
+      <img src="imagenes/Mesa1.jpeg" alt="Detalle de la mesita infantil">
+      <img src="imagenes/Mesa2.jpeg" alt="Vista alternativa de la mesita infantil">
+    </div>
+    <div class="product-modal-info">
+      <p class="product-modal-eyebrow">A PEDIDO</p>
+      <h2 id="mesitaTitle">Mesita infantil</h2>
+      <p class="product-modal-description">Una mesita pensada para acompañar a los más chicos en sus primeros juegos, dibujos y descubrimientos. Está hecha en madera y MDF, con bordes redondeados, pinturas y lacas al agua, y un práctico espacio de guardado bajo la tapa, que se abre suavemente gracias a su pistón.</p>
+      <p class="product-modal-description">Cada pieza tiene sus pequeños detalles: desde los bordes suaves al tacto hasta la apertura liviana de la tapa. Está pensada para que los chicos puedan disfrutarla desde sus primeros años.</p>
+      <div class="product-modal-features">
+        <h3>Características</h3>
+        <ul>
+          <li><strong>Edad recomendada:</strong> desde 18 meses.</li>
+          <li><strong>Medidas de la mesa:</strong> 60 cm de ancho × 60 cm de largo × 50 cm de alto.</li>
+          <li><strong>Medidas de las sillas:</strong> 48 cm de alto total × 29 cm de ancho × 28 cm de profundidad. Altura del asiento: 24 cm.</li>
+          <li><strong>Capacidad de carga:</strong> hasta 60 kg por silla.</li>
+          <li><strong>Apertura:</strong> asistida por pistón.</li>
+        </ul>
+      </div>
+      <div class="product-modal-contact">
+        <p>¿Te gustaría tener una? Escribinos por Instagram.</p>
+        <a href="https://www.instagram.com/trebyarte/" target="_blank" rel="noopener noreferrer">Consultar por Instagram</a>
+      </div>
+    </div>
+  </section>
+</div>
+
 
     <nav class="menu">
       <button class="menu-close" aria-label="Cerrar menú">✕</button>
@@ -311,6 +346,7 @@ En Trebyarte tenemos productos diseñados para acompañar distintas etapas del c
   <li><a href="#paneles" data-filter="paneles">Paneles Sensoriales</a></li>
   <li><a href="#mecedores" data-filter="mecedores">Mecedores</a></li>
   <li><a href="#patapata" data-filter="patapata">Pata pata</a></li>
+  <li><a href="#apedido" data-filter="apedido">A pedido</a></li>
   <li><a href="#all" data-filter="all">Todos</a></li>
   </ul>
 
@@ -420,6 +456,7 @@ const categoryNames = {
   paneles: "Paneles Sensoriales",
   mecedores: "Mecedores",
   patapata: "Pata pata",
+  apedido: "A pedido",
   personalizados: "Personalizados",
   otros: "Otros"
 };
@@ -684,6 +721,43 @@ window.addEventListener("load", showInfoCloud);
 
 
 
+
+ 
+// Ficha de Mesita infantil
+const mesitaModal = document.getElementById("mesitaModal");
+const mesitaCard = document.querySelector(".a-pedido-product");
+const mesitaClose = mesitaModal.querySelector(".product-modal-close");
+
+function openMesitaModal() {
+  mesitaModal.classList.add("open");
+  mesitaModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  mesitaClose.focus();
+}
+
+function closeMesitaModal() {
+  mesitaModal.classList.remove("open");
+  mesitaModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  mesitaCard.focus();
+}
+
+mesitaCard.addEventListener("click", (event) => {
+  event.preventDefault();
+  openMesitaModal();
+});
+
+mesitaClose.addEventListener("click", closeMesitaModal);
+
+mesitaModal.addEventListener("click", (event) => {
+  if (event.target === mesitaModal) closeMesitaModal();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mesitaModal.classList.contains("open")) {
+    closeMesitaModal();
+  }
+});
 </script>
 </body>
 </html>
