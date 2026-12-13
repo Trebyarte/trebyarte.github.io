@@ -320,10 +320,23 @@ En Trebyarte tenemos productos diseñados para acompañar distintas etapas del c
 <div class="product-modal-overlay" id="mesitaModal" aria-hidden="true">
   <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="mesitaTitle">
     <button class="product-modal-close" type="button" aria-label="Cerrar">×</button>
-    <div class="product-modal-photos">
-      <img src="imagenes/Mesa.png" alt="Mesita infantil con dos sillas">
-      <img src="imagenes/Mesa1.jpeg" alt="Detalle de la mesita infantil">
-      <img src="imagenes/Mesa2.jpeg" alt="Vista alternativa de la mesita infantil">
+    <div class="product-modal-photos" aria-label="Galería de fotos de la mesita infantil">
+      <div class="product-modal-slide is-active">
+        <img src="imagenes/Mesa.png" alt="Mesita infantil con dos sillas">
+      </div>
+      <div class="product-modal-slide">
+        <img src="imagenes/Mesa1.jpeg" alt="Detalle de la mesita infantil">
+      </div>
+      <div class="product-modal-slide">
+        <img src="imagenes/Mesa2.jpeg" alt="Vista alternativa de la mesita infantil">
+      </div>
+      <button class="product-modal-arrow product-modal-prev" type="button" aria-label="Foto anterior">‹</button>
+      <button class="product-modal-arrow product-modal-next" type="button" aria-label="Foto siguiente">›</button>
+      <div class="product-modal-dots" aria-label="Elegir foto">
+        <button class="is-active" type="button" aria-label="Ver foto 1" aria-current="true"></button>
+        <button type="button" aria-label="Ver foto 2"></button>
+        <button type="button" aria-label="Ver foto 3"></button>
+      </div>
     </div>
     <div class="product-modal-info">
       <p class="product-modal-eyebrow">A PEDIDO</p>
@@ -736,15 +749,53 @@ window.addEventListener("load", showInfoCloud);
 const mesitaModal = document.getElementById("mesitaModal");
 const mesitaCard = document.querySelector(".a-pedido-product");
 const mesitaClose = mesitaModal.querySelector(".product-modal-close");
+const mesitaSlides = Array.from(mesitaModal.querySelectorAll(".product-modal-slide"));
+const mesitaDots = Array.from(mesitaModal.querySelectorAll(".product-modal-dots button"));
+const mesitaPrev = mesitaModal.querySelector(".product-modal-prev");
+const mesitaNext = mesitaModal.querySelector(".product-modal-next");
+let mesitaSlideIndex = 0;
+let mesitaCarouselTimer = null;
+
+function showMesitaSlide(index) {
+  mesitaSlideIndex = (index + mesitaSlides.length) % mesitaSlides.length;
+  mesitaSlides.forEach((slide, i) => {
+    const active = i === mesitaSlideIndex;
+    slide.classList.toggle("is-active", active);
+    slide.setAttribute("aria-hidden", String(!active));
+  });
+  mesitaDots.forEach((dot, i) => {
+    const active = i === mesitaSlideIndex;
+    dot.classList.toggle("is-active", active);
+    if (active) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
+  });
+}
+
+function stopMesitaCarousel() {
+  if (mesitaCarouselTimer) {
+    clearInterval(mesitaCarouselTimer);
+    mesitaCarouselTimer = null;
+  }
+}
+
+function startMesitaCarousel() {
+  stopMesitaCarousel();
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    mesitaCarouselTimer = setInterval(() => showMesitaSlide(mesitaSlideIndex + 1), 4000);
+  }
+}
 
 function openMesitaModal() {
   mesitaModal.classList.add("open");
   mesitaModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  showMesitaSlide(0);
+  startMesitaCarousel();
   mesitaClose.focus();
 }
 
 function closeMesitaModal() {
+  stopMesitaCarousel();
   mesitaModal.classList.remove("open");
   mesitaModal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
@@ -757,6 +808,20 @@ mesitaCard.addEventListener("click", (event) => {
 });
 
 mesitaClose.addEventListener("click", closeMesitaModal);
+mesitaPrev.addEventListener("click", () => {
+  showMesitaSlide(mesitaSlideIndex - 1);
+  startMesitaCarousel();
+});
+mesitaNext.addEventListener("click", () => {
+  showMesitaSlide(mesitaSlideIndex + 1);
+  startMesitaCarousel();
+});
+mesitaDots.forEach((dot, index) => {
+  dot.addEventListener("click", () => {
+    showMesitaSlide(index);
+    startMesitaCarousel();
+  });
+});
 
 mesitaModal.addEventListener("click", (event) => {
   if (event.target === mesitaModal) closeMesitaModal();
