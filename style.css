@@ -869,38 +869,6 @@ body.faq-open .faq {
   .gallery-divider-copy p { max-width: 260px; font-size: 11px; }
   .gallery-divider-image { grid-column: 2; grid-row: 2; }
 
-  .gallery-divider-rail {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    font-size: 8px;
-  }
-
-  .gallery-divider-copy {
-    grid-column: 2;
-    grid-row: 1;
-    padding: 8px 4px 0;
-  }
-
-  .gallery-divider-eyebrow {
-    margin-bottom: 14px;
-    font-size: 9px;
-  }
-
-  .gallery-divider-copy h2 {
-    margin-bottom: 16px;
-    font-size: clamp(23px, 7vw, 31px);
-  }
-
-  .gallery-divider-copy p {
-    max-width: 260px;
-    font-size: 11px;
-  }
-
-  .gallery-divider-image {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
   .gallery .item:first-child {
     margin-top: 12px;
   }
