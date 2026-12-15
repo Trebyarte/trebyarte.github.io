@@ -317,6 +317,52 @@ header {
   display: inline-block;
   width: 100%;
 }
+
+/* Separador editorial: pertenece al fondo, no es una tarjeta de producto. */
+.gallery-divider {
+  column-span: all;
+  break-inside: avoid;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+  width: 100%;
+  margin: 48px 0 62px;
+  padding: 18px 4%;
+}
+
+.gallery-divider[hidden] {
+  display: none !important;
+}
+
+.gallery-divider-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery-divider-copy {
+  min-width: 0;
+  color: #222;
+  font-family: "Nova Square", sans-serif;
+  text-align: left;
+}
+
+.gallery-divider-copy h2 {
+  margin: 0 0 18px;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.gallery-divider-copy p {
+  margin: 0;
+  font-size: clamp(12px, 1.15vw, 15px);
+  line-height: 1.8;
+  letter-spacing: 0.025em;
+}
+
 .gallery {
   transition: opacity 0.25s ease;
 }
@@ -815,6 +861,27 @@ body.faq-open .faq {
     column-count: 1;
     column-gap: 0;
     padding: 0 20px;
+  }
+
+  .gallery-divider {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin: 18px 0 38px;
+    padding: 8px 0;
+  }
+
+  .gallery-divider-copy {
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  .gallery-divider-copy h2 {
+    margin-bottom: 10px;
+    font-size: clamp(21px, 6vw, 27px);
+  }
+
+  .gallery-divider-copy p {
+    font-size: 12px;
   }
 
   .gallery .item:first-child {
