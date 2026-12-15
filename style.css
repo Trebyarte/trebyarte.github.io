@@ -366,6 +366,13 @@ header {
   z-index: 1;
 }
 .gallery-divider-image img { display: block; width: 100%; height: auto; }
+
+/* La bajada queda fuera de la fotografía; el título conserva la superposición. */
+@media (min-width: 769px) {
+  .gallery-divider-copy p {
+    margin-right: clamp(70px, 9vw, 135px);
+  }
+}
 .gallery {
   transition: opacity 0.25s ease;
 }
