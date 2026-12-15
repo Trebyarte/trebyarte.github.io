@@ -397,6 +397,30 @@ header {
   margin: 0;
   border-top: 0;
 }
+
+.gallery-divider-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 13px 19px;
+  background: #252525;
+  color: #fff;
+  font-family: "Nova Square", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.gallery-divider-cta span {
+  font-size: 15px;
+  line-height: 1;
+}
+.gallery-divider-cta:hover {
+  background: #555;
+  transform: translateY(-2px);
+}
 .gallery-divider-reverse .gallery-divider-rail {
   grid-column: 3;
   grid-row: 1;
@@ -423,6 +447,9 @@ header {
   .gallery-divider-reverse .gallery-divider-copy p {
     max-width: 100%;
     margin: 0 auto;
+  }
+  .gallery-divider-reverse .gallery-divider-cta {
+    margin-top: 20px;
   }
   .gallery-divider-reverse .gallery-divider-rail {
     grid-column: 1;
