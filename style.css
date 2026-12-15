@@ -398,6 +398,17 @@ header {
   border-top: 0;
 }
 
+.gallery-divider-reverse .gallery-divider-copy a.gallery-divider-cta,
+.gallery-divider-reverse .gallery-divider-copy a.gallery-divider-cta:link,
+.gallery-divider-reverse .gallery-divider-copy a.gallery-divider-cta:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 19px;
+  background: #252525;
+  color: #fff;
+  text-decoration: none;
+}
 .gallery-divider-cta {
   display: inline-flex;
   align-items: center;
