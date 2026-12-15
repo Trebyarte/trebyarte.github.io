@@ -343,6 +343,8 @@ header {
 }
 .gallery-divider-copy {
   grid-column: 2; grid-row: 1; min-width: 0;
+  justify-self: end;
+  width: min(100%, 500px);
   color: #222; font-family: "Nova Square", sans-serif; text-align: left;
 }
 .gallery-divider-copy h2 {
@@ -854,7 +856,8 @@ body.faq-open .faq {
   }
   
   .gallery {
-    column-count: 1;
+    column-count: auto;
+    column-width: auto;
     column-gap: 0;
     padding: 0 20px;
   }
@@ -863,7 +866,7 @@ body.faq-open .faq {
     grid-template-columns: 22px minmax(0, 1fr);
     grid-template-rows: auto auto;
     column-gap: 12px;
-    row-gap: 20px;
+    row-gap: 8px;
     margin: 24px 0 42px;
     padding: 8px 0;
   }
@@ -873,7 +876,13 @@ body.faq-open .faq {
     margin-bottom: 12px; font-size: clamp(34px, 9vw, 46px); line-height: 1.08;
   }
   .gallery-divider-copy p {
+    display: block;
+    position: relative;
+    z-index: 1;
     max-width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
     padding-top: 10px;
     margin-bottom: 0;
     font-size: 11px;
