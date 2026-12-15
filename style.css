@@ -369,6 +369,7 @@ header {
 
 /* Segundo separador: imagen a la izquierda y texto a la derecha. */
 .gallery-divider-reverse {
+  direction: ltr;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) 30px;
 }
 .gallery-divider-reverse .gallery-divider-image {
