@@ -428,7 +428,26 @@ document.addEventListener("click", (e) => {
     item.parentElement.prepend(item);
   });
 
-  const items = document.querySelectorAll(".item");
+  // Separador editorial fijo después de los primeros cuatro productos.
+  // Se inserta después de ordenar los productos nuevos y no participa del filtrado de tarjetas.
+  const galleryElement = document.querySelector(".gallery");
+  const firstFourProducts = galleryElement.querySelectorAll(".item");
+  if (firstFourProducts.length >= 4) {
+    firstFourProducts[3].insertAdjacentHTML("afterend", `
+      <section class="gallery-divider" aria-label="El juego es el comienzo de todo">
+        <div class="gallery-divider-image">
+          <img src="imagenes/Separadorvisual1.jpeg" alt="Avión pata pata de madera Trebyarte">
+        </div>
+        <div class="gallery-divider-copy">
+          <h2>El juego es el comienzo de todo.</h2>
+          <p>Diseño, imaginación y descubrimiento.</p>
+        </div>
+      </section>
+    `);
+  }
+
+  const editorialDivider = document.querySelector(".gallery-divider");
+  const items = document.querySelectorAll(".gallery .item");
   // === GENERAR INDICADORES SEGÚN CANTIDAD DE VARIANTES ===
 document.querySelectorAll(".item.has-variants").forEach(item => {
   const imgs = item.querySelectorAll(".product-image img");
@@ -537,6 +556,10 @@ homeLink.addEventListener("click", () => {
 // FILTRADO DE PRODUCTOS
 // =======================
 function applyFilter(filter) {
+  if (editorialDivider) {
+    editorialDivider.hidden = filter !== "all";
+  }
+
   items.forEach(item => {
     const category = item.dataset.category;
 
