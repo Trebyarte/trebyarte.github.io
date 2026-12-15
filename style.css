@@ -345,7 +345,7 @@ header {
   grid-column: 2; grid-row: 1; min-width: 0;
   justify-self: end;
   width: min(100%, 500px);
-  color: #222; font-family: "Nova Square", sans-serif; text-align: left;
+  color: #222; font-family: "Nova Square", sans-serif; text-align: right;
 }
 .gallery-divider-copy h2 {
   max-width: 610px; margin: 0 0 30px;
@@ -353,7 +353,7 @@ header {
   font-weight: 400; letter-spacing: -0.055em;
 }
 .gallery-divider-copy p {
-  max-width: 340px; margin: 0; padding-top: 17px;
+  max-width: 340px; margin: 0 0 0 auto; padding-top: 17px;
   border-top: 1px solid #d8d8d8; color: #777;
   font-size: clamp(12px, 1.1vw, 14px); line-height: 1.8; letter-spacing: 0.035em;
 }
