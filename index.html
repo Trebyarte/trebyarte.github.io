@@ -447,7 +447,34 @@ document.addEventListener("click", (e) => {
     `);
   }
 
-  const editorialDivider = document.querySelector(".gallery-divider");
+  const firstEditorialDivider = document.querySelector(".gallery-divider");
+  // Segundo separador: seis productos después del primero.
+  if (firstEditorialDivider) {
+    const productsAfterFirst = [];
+    let nextElement = firstEditorialDivider.nextElementSibling;
+    while (nextElement && productsAfterFirst.length < 6) {
+      if (nextElement.classList.contains("item")) productsAfterFirst.push(nextElement);
+      nextElement = nextElement.nextElementSibling;
+    }
+
+    if (productsAfterFirst.length === 6) {
+      productsAfterFirst[5].insertAdjacentHTML("afterend", `
+        <section class="gallery-divider gallery-divider-reverse" aria-label="Productos desarrollados a partir de cada necesidad">
+          <div class="gallery-divider-rail" aria-hidden="true">TAMBIÉN HACEMOS IDEAS A MEDIDA</div>
+          <div class="gallery-divider-copy">
+            <h2>¿No encontraste lo que estabas buscando?</h2>
+            <p>Si tenés en mente algo diferente, podemos pensarlo y hacerlo. Contanos qué necesitás, qué tenés en mente o para qué espacio lo imaginás. Podemos desarrollar una propuesta a partir de tu idea.</p>
+          </div>
+          <div class="gallery-divider-image">
+            <img src="imagenes/Castillogrande.jpg" alt="Panel sensorial de madera con forma de castillo Trebyarte">
+          </div>
+        </section>
+      `);
+    }
+  }
+
+  const editorialDividers = document.querySelectorAll(".gallery-divider");
+  const editorialDivider = firstEditorialDivider;
   const items = document.querySelectorAll(".gallery .item");
   // === GENERAR INDICADORES SEGÚN CANTIDAD DE VARIANTES ===
 document.querySelectorAll(".item.has-variants").forEach(item => {
@@ -557,9 +584,9 @@ homeLink.addEventListener("click", () => {
 // FILTRADO DE PRODUCTOS
 // =======================
 function applyFilter(filter) {
-  if (editorialDivider) {
-    editorialDivider.hidden = filter !== "all";
-  }
+  editorialDividers.forEach(divider => {
+    divider.hidden = filter !== "all";
+  });
 
   items.forEach(item => {
     const category = item.dataset.category;
