@@ -344,21 +344,26 @@ header {
 .gallery-divider-copy {
   grid-column: 2; grid-row: 1; min-width: 0;
   justify-self: end;
-  width: min(100%, 500px);
+  position: relative;
+  z-index: 2;
+  width: calc(100% + clamp(70px, 9vw, 135px));
+  margin-right: calc(-1 * clamp(70px, 9vw, 135px));
   color: #222; font-family: "Nova Square", sans-serif; text-align: right;
 }
 .gallery-divider-copy h2 {
-  max-width: 610px; margin: 0 0 30px;
+  max-width: 570px; margin: 0 0 30px;
   font-size: clamp(38px, 4.5vw, 66px); line-height: 1.08;
   font-weight: 400; letter-spacing: -0.055em;
 }
 .gallery-divider-copy p {
-  max-width: 340px; margin: 0 0 0 auto; padding-top: 17px;
-  border-top: 1px solid #d8d8d8; color: #777;
+  max-width: 410px; margin: 0 -48px 0 auto; padding-top: 17px;
+  border-top: 0; color: #777;
   font-size: clamp(12px, 1.1vw, 14px); line-height: 1.8; letter-spacing: 0.035em;
 }
 .gallery-divider-image {
   grid-column: 3; grid-row: 1; min-width: 0;
+  position: relative;
+  z-index: 1;
 }
 .gallery-divider-image img { display: block; width: 100%; height: auto; }
 .gallery {
