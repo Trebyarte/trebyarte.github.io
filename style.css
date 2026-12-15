@@ -367,6 +367,64 @@ header {
 }
 .gallery-divider-image img { display: block; width: 100%; height: auto; }
 
+/* Segundo separador: imagen a la izquierda y texto a la derecha. */
+.gallery-divider-reverse {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) 30px;
+}
+.gallery-divider-reverse .gallery-divider-image {
+  grid-column: 1;
+  grid-row: 1;
+}
+.gallery-divider-reverse .gallery-divider-copy {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  width: 100%;
+  margin-right: 0;
+  text-align: left;
+}
+.gallery-divider-reverse .gallery-divider-copy h2 {
+  max-width: 560px;
+  transform: none;
+}
+.gallery-divider-reverse .gallery-divider-copy p {
+  max-width: 390px;
+  margin: 0;
+  border-top: 0;
+}
+.gallery-divider-reverse .gallery-divider-rail {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+@media (max-width: 768px) {
+  .gallery-divider-reverse {
+    grid-template-columns: 22px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .gallery-divider-reverse .gallery-divider-image {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .gallery-divider-reverse .gallery-divider-copy {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 4px 4px 0;
+    text-align: left;
+  }
+  .gallery-divider-reverse .gallery-divider-copy h2 {
+    transform: none;
+  }
+  .gallery-divider-reverse .gallery-divider-copy p {
+    max-width: 100%;
+    margin: 0;
+  }
+  .gallery-divider-reverse .gallery-divider-rail {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+}
+
 /* La bajada queda fuera de la fotografía; el título conserva la superposición. */
 @media (min-width: 769px) {
   .gallery-divider-copy h2 {
