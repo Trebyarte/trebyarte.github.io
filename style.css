@@ -316,6 +316,7 @@ header {
   margin-bottom: 30px;
   display: inline-block;
   width: 100%;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
 }
 
 /* Separador editorial: integrado al fondo, sin aspecto de tarjeta. */
